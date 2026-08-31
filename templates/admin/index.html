@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Portal - GameForge{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dev_admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>Admin Portal & System Diagnostics</h1>
+    <p>Manage system settings, run diagnostics health checks, and view administrator audit trails.</p>
+  </div>
+  <div>
+    <form action="{{ url_for('admin.run_diagnostics') }}" method="POST" style="margin: 0;">
+      <button type="submit" class="btn-primary">
+        <span>⚙️</span> Trigger Diagnostics
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="dashboard-sections-grid">
+  <!-- System Health Card & Settings -->
+  <div>
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <h2 class="dashboard-card-title">System Health & Resource Status</h2>
+        <span class="badge badge-success">{{ health.status }}</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+        <div style="background: var(--bg-primary); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <div style="font-size: 11px; color: var(--text-dark);">CPU Usage</div>
+          <div style="font-size: 20px; font-weight: 700; color: var(--accent-cyan);">{{ health.cpu_usage_percent }}%</div>
+        </div>
+        <div style="background: var(--bg-primary); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <div style="font-size: 11px; color: var(--text-dark);">Memory Allocation</div>
+          <div style="font-size: 20px; font-weight: 700; color: var(--accent-emerald);">{{ health.memory_usage_mb }} MB</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <h2 class="dashboard-card-title">Global System Settings</h2>
+      </div>
+
+      <form action="{{ url_for('admin.update_settings') }}" method="POST">
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <input type="checkbox" name="maintenance_mode" {% if settings.maintenance_mode %}checked{% endif %}>
+            <span>Maintenance Mode</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <input type="checkbox" name="allow_guest_play" {% if settings.allow_guest_play %}checked{% endif %}>
+            <span>Allow Guest Play</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <input type="checkbox" name="debug_overlay_enabled" {% if settings.debug_overlay_enabled %}checked{% endif %}>
+            <span>Enable Developer Debug Overlay</span>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top: 12px;">Save Admin Settings</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Audit Log Trail -->
+  <div>
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <h2 class="dashboard-card-title">Admin Audit Trail Log</h2>
+      </div>
+
+      <div class="log-stream-box">
+        {% for log in audit_logs %}
+        <div class="log-line log-INFO">
+          <span style="color: var(--text-dark);">[{{ log.created_at[11:19] }}]</span>
+          <strong style="color: var(--accent-amber);">[{{ log.action }}]</strong>
+          <span>{{ log.details }}</span>
+        </div>
+        {% else %}
+        <div style="color: var(--text-dark);">No audit records found.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
