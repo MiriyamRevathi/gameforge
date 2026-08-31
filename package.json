@@ -1,0 +1,25 @@
+{
+  "name": "gameforge",
+  "version": "1.0.0",
+  "description": "Full-Stack Browser Game Development & Engine Platform",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "test": "pytest -v"
+  },
+  "keywords": [
+    "gameforge",
+    "game-engine",
+    "html5-canvas",
+    "flask",
+    "python"
+  ],
+  "author": "GameForge Development Team",
+  "license": "MIT",
+  "dependencies": {
+    "canvas": "^2.11.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0"
+  }
+}

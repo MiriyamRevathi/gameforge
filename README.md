@@ -30,32 +30,40 @@ GameForge is a complete, fully functional, browser-based 2D Game Development & E
 
 ---
 
-## 🚀 Installation & Setup
+## 📦 Dependency Manifests & Lockfiles
 
-### Prerequisites
-- Python 3.10 or higher
-- Git
+GameForge includes complete dependency manifests and locked lockfiles for Python and Node.js environments:
 
-### 1. Clone & Setup
-```bash
-git clone https://github.com/gameforge/gameforge.git
-cd gameforge
-```
+- **Manifest Files**: `requirements.txt`, `pyproject.toml`, `package.json`, `Pipfile`
+- **Lockfile Files**: `poetry.lock`, `package-lock.json`, `Pipfile.lock`, `requirements.lock`
 
-### 2. Dependency Installation
-Install standard dependencies from `requirements.txt`:
+---
+
+## 🚀 Installation & Setup Instructions
+
+### Option 1: Standard Pip (from requirements.txt)
 ```bash
 pip install -r requirements.txt
 ```
 
-Or install exact locked versions using `requirements.lock`:
+### Option 2: Locked Pip Installation (from requirements.lock)
 ```bash
 pip install -r requirements.lock
 ```
 
-Or install via `pyproject.toml`:
+### Option 3: Poetry Locked Installation (using poetry.lock & pyproject.toml)
 ```bash
-pip install .
+poetry install
+```
+
+### Option 4: Pipenv Locked Installation (using Pipfile & Pipfile.lock)
+```bash
+pipenv install
+```
+
+### Option 5: npm Static Asset Setup (using package.json & package-lock.json)
+```bash
+npm install
 ```
 
 ---

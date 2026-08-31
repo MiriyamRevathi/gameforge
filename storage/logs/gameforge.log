@@ -261,3 +261,67 @@ AttributeError: 'PlayerMovement' object has no attribute 'is_kinematic'
 {"timestamp": "2026-08-31 14:56:15,243", "level": "INFO", "module": "logging_utils", "message": "[SKILL] Unlocked skill 'Shield Wall'!"}
 {"timestamp": "2026-08-31 14:56:15,247", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Flame Blade' (x1) to inventory slot 0"}
 {"timestamp": "2026-08-31 14:56:15,247", "level": "INFO", "module": "logging_utils", "message": "[CRAFTING] Crafted item 'Flame Blade' successfully!"}
+{"timestamp": "2026-08-31 14:57:12,220", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 14:57:13,160", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:01:20,659", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:01:22,954", "level": "INFO", "module": "logging_utils", "message": "[NAVIGATION] Navigated to main dashboard page."}
+{"timestamp": "2026-08-31 15:01:28,109", "level": "INFO", "module": "logging_utils", "message": "[ENGINE] Launching Canvas Game for project ID 'proj-cyber-runner'"}
+{"timestamp": "2026-08-31 15:02:01,633", "level": "INFO", "module": "logging_utils", "message": "[ENGINE] Launching Canvas Game for project ID 'proj-dungeon-quest'"}
+{"timestamp": "2026-08-31 15:02:19,432", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Flame Sword' (x1) to inventory slot 0"}
+{"timestamp": "2026-08-31 15:02:19,432", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Steel Plate Armor' (x1) to inventory slot 1"}
+{"timestamp": "2026-08-31 15:02:19,432", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Greater Health Potion' (x5) to inventory slot 2"}
+{"timestamp": "2026-08-31 15:02:19,432", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Ancient Gem' (x3) to inventory slot 3"}
+{"timestamp": "2026-08-31 15:02:26,118", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Flame Blade' (x1) to inventory slot 0"}
+{"timestamp": "2026-08-31 15:02:26,118", "level": "INFO", "module": "logging_utils", "message": "[CRAFTING] Crafted item 'Flame Blade' successfully!"}
+{"timestamp": "2026-08-31 15:02:27,951", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Flame Blade' (x1) to inventory slot 0"}
+{"timestamp": "2026-08-31 15:02:27,955", "level": "INFO", "module": "logging_utils", "message": "[CRAFTING] Crafted item 'Flame Blade' successfully!"}
+{"timestamp": "2026-08-31 15:02:29,270", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Flame Blade' (x1) to inventory slot 0"}
+{"timestamp": "2026-08-31 15:02:29,270", "level": "INFO", "module": "logging_utils", "message": "[CRAFTING] Crafted item 'Flame Blade' successfully!"}
+{"timestamp": "2026-08-31 15:02:39,415", "level": "INFO", "module": "logging_utils", "message": "[ENGINE] Launching Canvas Game for project ID 'proj-shadow-realm'"}
+{"timestamp": "2026-08-31 15:02:43,349", "level": "INFO", "module": "logging_utils", "message": "[NAVIGATION] Navigated to main dashboard page."}
+{"timestamp": "2026-08-31 15:02:46,413", "level": "INFO", "module": "logging_utils", "message": "[ENGINE] Launching Canvas Game for project ID 'proj-shadow-realm'"}
+{"timestamp": "2026-08-31 15:03:10,610", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:03:20,210", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:04:01,760", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:04:02,205", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:05:08,380", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:05:08,819", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:05:15,864", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:05:16,279", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:05:31,468", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:05:31,846", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:06:23,836", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:06:24,501", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,337", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,459", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,464", "level": "INFO", "module": "logging_utils", "message": "[NAVIGATION] Navigated to main dashboard page."}
+{"timestamp": "2026-08-31 15:07:17,495", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,507", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,538", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,540", "level": "INFO", "module": "logging_utils", "message": "[ENGINE] Launching Canvas Game for project ID 'proj-shadow-realm'"}
+{"timestamp": "2026-08-31 15:07:17,604", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,644", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,646", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Flame Sword' (x1) to inventory slot 0"}
+{"timestamp": "2026-08-31 15:07:17,646", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Steel Plate Armor' (x1) to inventory slot 1"}
+{"timestamp": "2026-08-31 15:07:17,646", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Greater Health Potion' (x5) to inventory slot 2"}
+{"timestamp": "2026-08-31 15:07:17,646", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Ancient Gem' (x3) to inventory slot 3"}
+{"timestamp": "2026-08-31 15:07:17,675", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,706", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,739", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,778", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,780", "level": "INFO", "module": "logging_utils", "message": "[ENGINE] Loaded level 'Level 1: Genesis' into Game Engine."}
+{"timestamp": "2026-08-31 15:07:17,781", "level": "INFO", "module": "logging_utils", "message": "[ENGINE] Initialized new GameEngine instance for project 'proj-shadow-realm'"}
+{"timestamp": "2026-08-31 15:07:17,806", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,836", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 15:07:17,837", "level": "WARNING", "module": "logging_utils", "message": "[HTTP_404] 404 Not Found: /non-existent-page-url"}
+{"timestamp": "2026-08-31 15:07:17,850", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Dragon Slayer' (x1) to inventory slot 0"}
+{"timestamp": "2026-08-31 15:07:17,850", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Equipped 'Dragon Slayer' into slot Weapon"}
+{"timestamp": "2026-08-31 15:07:17,858", "level": "INFO", "module": "logging_utils", "message": "[ACHIEVEMENT] Unlocked Achievement 'Monster Slayer'!"}
+{"timestamp": "2026-08-31 15:07:17,900", "level": "DEBUG", "module": "logging_utils", "message": "[REPOSITORY] Saved Project ID '36ae4653-b966-4483-a93c-3dd355d2a6ca'"}
+{"timestamp": "2026-08-31 15:07:17,929", "level": "INFO", "module": "logging_utils", "message": "[REPOSITORY] Deleted Project ID '36ae4653-b966-4483-a93c-3dd355d2a6ca'"}
+{"timestamp": "2026-08-31 15:07:17,945", "level": "DEBUG", "module": "logging_utils", "message": "[REPOSITORY] Saved LevelConfig ID '942f2b35-b34e-4cea-acec-a67e38abfed9'"}
+{"timestamp": "2026-08-31 15:07:17,983", "level": "DEBUG", "module": "logging_utils", "message": "[REPOSITORY] Saved SaveFile ID 'bee26471-2688-43c0-81a0-f69c5c5093eb'"}
+{"timestamp": "2026-08-31 15:07:17,984", "level": "INFO", "module": "logging_utils", "message": "[SAVE_SYSTEM] Saved game state for project 'proj-test' in slot 1"}
+{"timestamp": "2026-08-31 15:07:18,012", "level": "INFO", "module": "logging_utils", "message": "[SKILL] Unlocked skill 'Shield Wall'!"}
+{"timestamp": "2026-08-31 15:07:18,021", "level": "INFO", "module": "logging_utils", "message": "[INVENTORY] Added item 'Flame Blade' (x1) to inventory slot 0"}
+{"timestamp": "2026-08-31 15:07:18,021", "level": "INFO", "module": "logging_utils", "message": "[CRAFTING] Crafted item 'Flame Blade' successfully!"}
