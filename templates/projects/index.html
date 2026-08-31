@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Game Projects - GameForge{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>Game Projects</h1>
+    <p>Manage, configure, duplicate, and play your 2D game projects.</p>
+  </div>
+  <div>
+    <button class="btn-primary" onclick="ModalManager.open('modal-create-project')">
+      <span>➕</span> Create New Project
+    </button>
+  </div>
+</div>
+
+<!-- Projects Grid -->
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+  {% for project in projects %}
+  <div class="stat-card" style="height: auto;">
+    <div>
+      <div class="stat-header">
+        <h3 style="font-size: 18px; font-weight: 700; color: var(--text-main);">{{ project.name }}</h3>
+        {% if project.published %}
+          <span class="badge badge-success">Published</span>
+        {% else %}
+          <span class="badge badge-info">In Dev</span>
+        {% endif %}
+      </div>
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px; min-height: 40px;">
+        {{ project.description or 'No description provided.' }}
+      </p>
+
+      <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+        <span class="badge badge-primary">{{ project.settings.genre }}</span>
+        <span class="badge badge-warning">{{ project.settings.difficulty }}</span>
+        <span class="badge badge-info">{{ project.settings.canvas.target_fps }} FPS</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 14px; margin-top: 12px;">
+      <a href="{{ url_for('engine.play_game', project_id=project.id) }}" class="btn-primary" style="flex: 1; text-align: center;">Play</a>
+      <a href="{{ url_for('projects.edit_project', project_id=project.id) }}" class="btn-secondary">Settings</a>
+      <form action="{{ url_for('projects.duplicate_project', project_id=project.id) }}" method="POST" style="margin: 0;">
+        <button type="submit" class="btn-secondary" title="Duplicate Project">📋</button>
+      </form>
+      <form action="{{ url_for('projects.delete_project', project_id=project.id) }}" method="POST" style="margin: 0;" onsubmit="return confirm('Delete this project?');">
+        <button type="submit" class="btn-danger" title="Delete Project">🗑️</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+  <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+    <p style="color: var(--text-muted);">No game projects found. Click "Create New Project" above to get started!</p>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Modal: Create Project -->
+<div id="modal-create-project" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h2 class="modal-title">Create Game Project</h2>
+      <span class="modal-close-btn">&times;</span>
+    </div>
+    <form action="{{ url_for('projects.create_project') }}" method="POST">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Project Name</label>
+          <input type="text" name="name" class="form-control" placeholder="e.g. Cyber Knight Chronicles" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea name="description" class="form-control" rows="3" placeholder="Brief overview of game mechanics and story..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Genre</label>
+            <select name="genre" class="form-control">
+              <option value="Action RPG">Action RPG</option>
+              <option value="Platformer">Platformer</option>
+              <option value="Dungeon Crawler">Dungeon Crawler</option>
+              <option value="Shooter">Shooter</option>
+              <option value="Survival">Survival</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Difficulty</label>
+            <select name="difficulty" class="form-control">
+              <option value="Easy">Easy</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Hard">Hard</option>
+              <option value="Nightmare">Nightmare</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-modal-close>Cancel</button>
+        <button type="submit" class="btn-primary">Create Project</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
