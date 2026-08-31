@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory & Items - GameForge{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/inventory.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>Items & Inventory Management</h1>
+    <p>Manage player bag slots, equippable weapons/armor, consumables, and loot tables.</p>
+  </div>
+</div>
+
+<div class="inventory-container">
+  <!-- 30-Slot Grid -->
+  <div class="dashboard-card">
+    <div class="dashboard-card-header">
+      <h2 class="dashboard-card-title">Backpack Inventory ({{ inventory.max_slots }} Slots)</h2>
+      <span class="badge badge-info">Click Slot to Equip</span>
+    </div>
+
+    <div class="inventory-grid">
+      {% for slot in inventory.slots %}
+      <div class="inventory-slot">
+        {% if slot.item %}
+          <div class="slot-icon">{{ slot.item.icon }}</div>
+          <div style="font-size: 10px; text-align: center; color: var(--text-main); margin-top: 2px;">{{ slot.item.name }}</div>
+          {% if slot.quantity > 1 %}
+            <div class="slot-quantity">x{{ slot.quantity }}</div>
+          {% endif %}
+          <form action="{{ url_for('inventory.equip_slot', slot_index=slot.slot_index) }}" method="POST" style="margin: 0; width: 100%; position: absolute; top:0; left:0; width:100%; height:100%; opacity:0;">
+            <button type="submit" style="width:100%; height:100%; cursor:pointer;"></button>
+          </form>
+        {% else %}
+          <div style="font-size: 10px; color: var(--text-dark);">Empty</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Currently Equipped Gear -->
+  <div>
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <h2 class="dashboard-card-title">Equipped Loadout</h2>
+      </div>
+
+      <div class="equipment-grid">
+        {% for slot_type, item in inventory.equipment.items() %}
+        <div class="equipment-slot-card">
+          <div style="font-size: 24px;">{{ item.icon if item else '🛡️' }}</div>
+          <div style="flex: 1;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">{{ slot_type }}</div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-main);">{{ item.name if item else 'Empty Slot' }}</div>
+          </div>
+          {% if item %}
+          <form action="{{ url_for('inventory.unequip_slot', equipment_slot=slot_type) }}" method="POST" style="margin: 0;">
+            <button type="submit" class="btn-secondary" style="padding: 4px 8px; font-size: 11px;">Unequip</button>
+          </form>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
