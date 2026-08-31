@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Play Canvas Game - {{ project.name if project else 'GameForge' }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/canvas_game.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>{{ project.name if project else 'Demo Canvas Game' }}</h1>
+    <p>Live HTML5 Canvas Game Engine View. Playable directly in browser.</p>
+  </div>
+  <div style="display: flex; gap: 12px;">
+    <a href="{{ url_for('projects.index') }}" class="btn-secondary">Back to Projects</a>
+    <button id="btn-pause" class="btn-primary">Pause / Resume</button>
+  </div>
+</div>
+
+<div class="canvas-wrapper">
+  <!-- HTML5 Canvas Element -->
+  <canvas id="game-canvas" class="game-canvas" width="1024" height="576"></canvas>
+
+  <!-- Controls Information Bar -->
+  <div class="canvas-controls-bar">
+    <div class="controls-group">
+      <span style="color: var(--text-muted); font-size: 13px;">Controls:</span>
+      <span><span class="key-badge">A</span> / <span class="key-badge">D</span> Move</span>
+      <span><span class="key-badge">Space</span> / <span class="key-badge">W</span> Jump</span>
+      <span><span class="key-badge">J</span> / <span class="key-badge">Left Click</span> Attack</span>
+    </div>
+
+    <div class="controls-group">
+      <span class="badge badge-success">Engine Active</span>
+      <span class="badge badge-info">60 FPS Target</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Engine Client Scripts -->
+<script src="{{ url_for('static', filename='js/engine/game_loop.js') }}"></script>
+<script src="{{ url_for('static', filename='js/engine/renderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/engine/input_manager.js') }}"></script>
+<script src="{{ url_for('static', filename='js/engine/camera.js') }}"></script>
+<script src="{{ url_for('static', filename='js/engine/physics.js') }}"></script>
+<script src="{{ url_for('static', filename='js/engine/particle_system.js') }}"></script>
+<script src="{{ url_for('static', filename='js/engine/sound_synth.js') }}"></script>
+<script src="{{ url_for('static', filename='js/engine/engine_core.js') }}"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const projectId = "{{ project.id if project else 'proj-shadow-realm' }}";
+    const engine = new EngineCore('game-canvas', projectId);
+    
+    await engine.loadLevel('lvl-genesis-1');
+    engine.start();
+
+    document.getElementById('btn-pause').addEventListener('click', () => {
+      engine.pause();
+    });
+  });
+</script>
+{% endblock %}
