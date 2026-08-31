@@ -1,0 +1,7 @@
+{
+  "maintenance_mode": false,
+  "allow_guest_play": true,
+  "debug_overlay_enabled": true,
+  "max_active_sessions": 100,
+  "log_level": "INFO"
+}

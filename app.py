@@ -37,6 +37,9 @@ def create_app(config_class=DevelopmentConfig) -> Flask:
         api_bp,
     )
 
+    from routes.skill_routes import skill_bp
+    from routes.crafting_routes import crafting_bp
+
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(project_bp)
     app.register_blueprint(engine_bp)
@@ -48,6 +51,8 @@ def create_app(config_class=DevelopmentConfig) -> Flask:
     app.register_blueprint(dev_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(api_bp)
+    app.register_blueprint(skill_bp)
+    app.register_blueprint(crafting_bp)
 
     # Register Error Handlers
     @app.errorhandler(404)

@@ -3,7 +3,7 @@ GameForge Event Bus & Event Dispatcher Module.
 Enables decoupled event publish-subscribe communication across game systems.
 """
 
-from typing import Any, Callable, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
 
 class EventDispatcher:

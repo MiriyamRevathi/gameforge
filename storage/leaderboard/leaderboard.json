@@ -1,0 +1,47 @@
+[
+  {
+    "id": "9a234b4d-c03a-482e-b322-d46e0b69c42b",
+    "player_name": "ShadowNinja",
+    "score": 98500,
+    "level_name": "Level 3: Inferno",
+    "completion_time_seconds": 145.2,
+    "project_id": "proj-shadow-realm",
+    "timestamp": "2026-08-31T09:12:18.964601"
+  },
+  {
+    "id": "ab7cbd69-3a4e-49e6-9b99-4689b435098f",
+    "player_name": "CyberKnight",
+    "score": 84200,
+    "level_name": "Level 3: Inferno",
+    "completion_time_seconds": 180.5,
+    "project_id": "proj-shadow-realm",
+    "timestamp": "2026-08-31T09:12:18.964601"
+  },
+  {
+    "id": "9452e41c-c91a-423c-aec7-d91e8df7f48c",
+    "player_name": "DragonSlayer",
+    "score": 76000,
+    "level_name": "Level 2: Catacombs",
+    "completion_time_seconds": 210.0,
+    "project_id": "proj-shadow-realm",
+    "timestamp": "2026-08-31T09:12:18.964601"
+  },
+  {
+    "id": "503064f7-034f-4285-84bc-de2095fd3ae4",
+    "player_name": "PixelHero",
+    "score": 62400,
+    "level_name": "Level 2: Catacombs",
+    "completion_time_seconds": 195.8,
+    "project_id": "proj-shadow-realm",
+    "timestamp": "2026-08-31T09:12:18.964601"
+  },
+  {
+    "id": "b8f9be97-aa73-4d2a-95bd-6d0acc5268d0",
+    "player_name": "VaporWave",
+    "score": 45100,
+    "level_name": "Level 1: Genesis",
+    "completion_time_seconds": 98.4,
+    "project_id": "proj-shadow-realm",
+    "timestamp": "2026-08-31T09:12:18.964601"
+  }
+]

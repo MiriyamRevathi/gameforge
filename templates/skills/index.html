@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Skill Tree - GameForge{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/skills.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>Skill Tree: {{ tree.character_class }}</h1>
+    <p>Unlock active spells, stamina buffs, and special attack abilities.</p>
+  </div>
+</div>
+
+<div class="skill-tree-grid">
+  {% for node_id, node in tree.nodes.items() %}
+  <div class="skill-node-card {% if node.is_unlocked %}unlocked{% endif %}">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span style="font-size: 32px;">{{ node.skill.icon }}</span>
+        {% if node.is_unlocked %}
+          <span class="badge badge-success">Unlocked</span>
+        {% else %}
+          <span class="badge badge-warning">Locked (Lvl {{ node.skill.required_level }})</span>
+        {% endif %}
+      </div>
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main);">{{ node.skill.name }}</h3>
+      <p style="color: var(--text-muted); font-size: 12px; margin-top: 4px; margin-bottom: 12px;">{{ node.skill.description }}</p>
+
+      <div style="font-size: 11px; color: var(--text-dark); display: flex; flex-direction: column; gap: 4px;">
+        <div>⚡ Stamina Cost: {{ node.skill.stamina_cost }}</div>
+        <div>⏱️ Cooldown: {{ node.skill.cooldown_seconds }}s</div>
+      </div>
+    </div>
+
+    {% if not node.is_unlocked %}
+    <form action="{{ url_for('skills.unlock_skill', skill_id=node_id) }}" method="POST" style="margin-top: 16px;">
+      <button type="submit" class="btn-primary" style="width: 100%;">Unlock Ability</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
