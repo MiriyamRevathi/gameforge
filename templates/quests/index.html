@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Quests & Achievements - GameForge{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/quests.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>Quests & Achievements</h1>
+    <p>Track main story quests, side objectives, unlocked badges, and high score trophies.</p>
+  </div>
+</div>
+
+<div class="dashboard-sections-grid">
+  <!-- Quests Section -->
+  <div class="dashboard-card">
+    <div class="dashboard-card-header">
+      <h2 class="dashboard-card-title">Active Quest Board</h2>
+      <span class="badge badge-primary">{{ quests|length }} Quests Available</span>
+    </div>
+
+    {% for quest in quests %}
+    <div class="quest-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main);">{{ quest.title }}</h3>
+        {% if quest.state == 'Completed' %}
+          <span class="badge badge-success">Completed</span>
+        {% elif quest.state == 'In Progress' %}
+          <span class="badge badge-warning">In Progress</span>
+        {% else %}
+          <span class="badge badge-info">Not Started</span>
+        {% endif %}
+      </div>
+      <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">{{ quest.description }}</p>
+
+      <div style="background: var(--bg-card); padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+        <div style="font-size: 11px; font-weight: 700; color: var(--text-dark); text-transform: uppercase; margin-bottom: 6px;">OBJECTIVES:</div>
+        {% for obj in quest.objectives %}
+        <div style="font-size: 12px; color: var(--text-main); display: flex; align-items: center; gap: 8px;">
+          <span>{% if obj.is_completed %}✅{% else %}⏳{% endif %}</span>
+          <span>{{ obj.description }} ({{ obj.current_amount }} / {{ obj.target_amount }})</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Achievements Section -->
+  <div>
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <h2 class="dashboard-card-title">Achievements Trophies</h2>
+      </div>
+
+      <div class="achievement-grid" style="grid-template-columns: 1fr;">
+        {% for ach in achievements %}
+        <div class="achievement-card {% if ach.progress.is_unlocked %}unlocked{% else %}locked{% endif %}">
+          <div class="achievement-icon">{{ ach.icon }}</div>
+          <div style="flex: 1;">
+            <div style="font-size: 14px; font-weight: 700; color: var(--text-main);">{{ ach.title }}</div>
+            <div style="font-size: 12px; color: var(--text-muted);">{{ ach.description }}</div>
+            <div style="margin-top: 6px; font-size: 10px; color: var(--text-dark);">
+              Progress: {{ ach.progress.current }} / {{ ach.progress.required }} ({{ ach.progress.percentage()|round }}%)
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
