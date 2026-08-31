@@ -1,2 +1,8 @@
 {"timestamp": "2026-08-31 14:24:23,222", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
 {"timestamp": "2026-08-31 14:24:23,224", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}
+{"timestamp": "2026-08-31 14:28:15,510", "level": "DEBUG", "module": "logging_utils", "message": "[REPOSITORY] Saved LevelConfig ID 'lvl-genesis-1'"}
+{"timestamp": "2026-08-31 14:28:15,512", "level": "DEBUG", "module": "logging_utils", "message": "[REPOSITORY] Saved LevelConfig ID 'lvl-catacombs-2'"}
+{"timestamp": "2026-08-31 14:28:15,514", "level": "DEBUG", "module": "logging_utils", "message": "[REPOSITORY] Saved Project ID 'proj-shadow-realm'"}
+{"timestamp": "2026-08-31 14:28:15,514", "level": "DEBUG", "module": "logging_utils", "message": "[REPOSITORY] Saved Project ID 'proj-cyber-runner'"}
+{"timestamp": "2026-08-31 14:28:15,517", "level": "DEBUG", "module": "logging_utils", "message": "[REPOSITORY] Saved Project ID 'proj-dungeon-quest'"}
+{"timestamp": "2026-08-31 14:28:15,518", "level": "INFO", "module": "logging_utils", "message": "[STARTUP] GameForge Flask application initialized successfully."}

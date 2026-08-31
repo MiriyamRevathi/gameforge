@@ -18,6 +18,10 @@ def create_app(config_class=DevelopmentConfig) -> Flask:
     # Ensure required persistence directories exist
     Config.ensure_directories()
 
+    # Seed initial preset demo data if storage is empty
+    from repositories.preset_repository import PresetRepository
+    PresetRepository.seed_initial_data()
+
     # Register Blueprints
     from routes import (
         dashboard_bp,

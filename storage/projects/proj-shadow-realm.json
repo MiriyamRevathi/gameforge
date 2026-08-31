@@ -1,0 +1,45 @@
+{
+  "id": "proj-shadow-realm",
+  "created_at": "2026-08-31T08:58:15.513376",
+  "updated_at": "2026-08-31T08:58:15.513376",
+  "name": "Shadow Realm ARPG",
+  "description": "Dark fantasy action RPG with fast platforming combat and boss encounters.",
+  "author": "GameForge Core Team",
+  "version": "1.0.0",
+  "settings": {
+    "canvas": {
+      "width": 1024,
+      "height": 576,
+      "target_fps": 60,
+      "background_color": "#0f172a",
+      "grid_enabled": true,
+      "tile_size": 32
+    },
+    "player": {
+      "base_health": 100,
+      "base_stamina": 100,
+      "move_speed": 200.0,
+      "jump_force": 450.0,
+      "starting_lives": 3,
+      "starting_level": 1,
+      "color": "#6366f1"
+    },
+    "world": {
+      "gravity": 980.0,
+      "friction": 0.85,
+      "air_resistance": 0.98,
+      "time_scale": 1.0,
+      "day_night_cycle": false,
+      "weather_effects": false
+    },
+    "genre": "Action RPG",
+    "difficulty": "Hard"
+  },
+  "level_ids": [
+    "lvl-genesis-1",
+    "lvl-catacombs-2"
+  ],
+  "active_level_id": "lvl-genesis-1",
+  "published": true,
+  "play_count": 84
+}
