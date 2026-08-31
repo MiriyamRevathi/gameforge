@@ -10,4 +10,5 @@ storage/logs/*.log
 storage_test/
 node_modules/
 dist/
-.DS_Store
+gameforge.zip
+scratch/
