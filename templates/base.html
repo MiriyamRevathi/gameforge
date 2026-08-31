@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GameForge Engine{% endblock %}</title>
+
+  <!-- CSS Architecture -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/modals.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/toasts.css') }}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">GF</div>
+        <div>
+          <div class="brand-title">GameForge</div>
+        </div>
+        <span class="brand-version">v1.0</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core Studio</div>
+        <a href="{{ url_for('dashboard.index') }}" class="nav-item {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="{{ url_for('projects.index') }}" class="nav-item {% if 'projects' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">🎮</span>
+          <span>Game Projects</span>
+        </a>
+        <a href="{{ url_for('engine.play_game', project_id='proj-shadow-realm') }}" class="nav-item {% if 'engine' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">🕹️</span>
+          <span>Canvas Engine</span>
+        </a>
+
+        <div class="nav-section-title">Game Content</div>
+        <a href="{{ url_for('levels.index') }}" class="nav-item {% if 'levels' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">🗺️</span>
+          <span>Level Editor</span>
+        </a>
+        <a href="{{ url_for('inventory.index') }}" class="nav-item {% if 'inventory' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">🎒</span>
+          <span>Items & Inventory</span>
+        </a>
+        <a href="{{ url_for('quests.index') }}" class="nav-item {% if 'quests' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">📜</span>
+          <span>Quests & Achievements</span>
+        </a>
+
+        <div class="nav-section-title">Analytics & Tools</div>
+        <a href="{{ url_for('analytics.index') }}" class="nav-item {% if 'analytics' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">📈</span>
+          <span>Analytics</span>
+        </a>
+        <a href="{{ url_for('leaderboard.index') }}" class="nav-item {% if 'leaderboard' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">🏆</span>
+          <span>Leaderboard</span>
+        </a>
+        <a href="{{ url_for('dev.index') }}" class="nav-item {% if 'dev' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">⚡</span>
+          <span>Developer Debug</span>
+        </a>
+        <a href="{{ url_for('admin.index') }}" class="nav-item {% if 'admin' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">⚙️</span>
+          <span>Admin Portal</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span>Engine Status</span>
+          <div class="status-dot" title="Operational"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="page-container">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+
+  <!-- Global Toast Notifications Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Base Client API & UI Scripts -->
+  <script src="{{ url_for('static', filename='js/api_client.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui/toast_manager.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui/modal_manager.js') }}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

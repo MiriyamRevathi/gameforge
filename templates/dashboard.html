@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - GameForge Studio{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>GameForge Dashboard</h1>
+    <p>Overview of your game projects, play sessions, engine stats, and telemetry.</p>
+  </div>
+  <div>
+    <a href="{{ url_for('projects.index') }}" class="btn-primary">
+      <span>➕</span>
+      <span>New Game Project</span>
+    </a>
+  </div>
+</div>
+
+<!-- Overview Stats Grid -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-title">Total Games</span>
+      <div class="stat-icon-wrapper icon-purple">🎮</div>
+    </div>
+    <div class="stat-value">{{ stats.total_games }}</div>
+    <div class="stat-footer">
+      <span class="badge badge-success">{{ stats.published_games }} Published</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-title">Play Sessions</span>
+      <div class="stat-icon-wrapper icon-cyan">🕹️</div>
+    </div>
+    <div class="stat-value">{{ stats.total_play_sessions }}</div>
+    <div class="stat-footer">
+      <span class="badge badge-info">Avg: {{ stats.avg_session_length }}</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-title">Total Players</span>
+      <div class="stat-icon-wrapper icon-green">👥</div>
+    </div>
+    <div class="stat-value">{{ stats.total_players }}</div>
+    <div class="stat-footer">
+      <span class="badge badge-success">+12% this week</span>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-title">System Health</span>
+      <div class="stat-icon-wrapper icon-amber">⚡</div>
+    </div>
+    <div class="stat-value">60 FPS</div>
+    <div class="stat-footer">
+      <span class="badge badge-primary">{{ stats.system_health }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Sections Grid -->
+<div class="dashboard-sections-grid">
+  <!-- Recent Projects Table -->
+  <div class="dashboard-card">
+    <div class="dashboard-card-header">
+      <h2 class="dashboard-card-title">Recent Game Projects</h2>
+      <a href="{{ url_for('projects.index') }}" class="btn-secondary" style="font-size: 12px; padding: 4px 10px;">View All</a>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Project Name</th>
+          <th>Genre</th>
+          <th>Difficulty</th>
+          <th>FPS</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for project in recent_projects %}
+        <tr>
+          <td>
+            <strong>{{ project.name }}</strong>
+            <div style="font-size: 11px; color: var(--text-dark);">ID: {{ project.id }}</div>
+          </td>
+          <td>{{ project.genre }}</td>
+          <td>
+            {% if project.difficulty == 'Hard' %}
+              <span class="badge badge-danger">Hard</span>
+            {% elif project.difficulty == 'Medium' %}
+              <span class="badge badge-warning">Medium</span>
+            {% else %}
+              <span class="badge badge-success">Easy</span>
+            {% endif %}
+          </td>
+          <td>{{ project.fps }}</td>
+          <td>
+            {% if project.status == 'Published' %}
+              <span class="badge badge-success">Published</span>
+            {% else %}
+              <span class="badge badge-info">In Dev</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('engine.play_game', project_id=project.id) }}" class="btn-primary" style="padding: 4px 10px; font-size: 12px;">Play</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Activity & Quick Launch -->
+  <div>
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <h2 class="dashboard-card-title">Quick Actions</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="{{ url_for('engine.play_game', project_id='proj-shadow-realm') }}" class="btn-primary" style="justify-content: flex-start;">
+          <span>▶️</span> Launch Canvas Game
+        </a>
+        <a href="{{ url_for('levels.index') }}" class="btn-secondary" style="justify-content: flex-start;">
+          <span>🗺️</span> Open Level Painter
+        </a>
+        <a href="{{ url_for('inventory.index') }}" class="btn-secondary" style="justify-content: flex-start;">
+          <span>🎒</span> Manage Items & Loot
+        </a>
+        <a href="{{ url_for('dev.index') }}" class="btn-secondary" style="justify-content: flex-start;">
+          <span>⚡</span> Open Dev Diagnostics
+        </a>
+      </div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <h2 class="dashboard-card-title">Recent Activity</h2>
+      </div>
+      <div class="activity-feed">
+        {% for act in recent_activity %}
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div>
+            <div>{{ act.event }}</div>
+            <div class="activity-time">{{ act.time }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
