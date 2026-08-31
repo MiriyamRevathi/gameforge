@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Developer Debug Dashboard - GameForge{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dev_admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>Developer & Debug Dashboard</h1>
+    <p>Live engine metrics, FPS monitor, entity counts, performance profiling, and event logs.</p>
+  </div>
+</div>
+
+<!-- Metrics Overview Grid -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-title">Target Engine FPS</span>
+      <div class="stat-icon-wrapper icon-cyan">⚡</div>
+    </div>
+    <div class="stat-value">{{ metrics.target_fps }} FPS</div>
+    <div class="stat-footer"><span class="badge badge-success">V-Sync Locked</span></div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-title">Frame Count</span>
+      <div class="stat-icon-wrapper icon-purple">🎞️</div>
+    </div>
+    <div class="stat-value">{{ metrics.frame_count }}</div>
+    <div class="stat-footer"><span class="badge badge-info">Elapsed: {{ metrics.elapsed_time }}s</span></div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-title">Active Particles</span>
+      <div class="stat-icon-wrapper icon-amber">✨</div>
+    </div>
+    <div class="stat-value">{{ metrics.particles_active }}</div>
+    <div class="stat-footer"><span class="badge badge-primary">Canvas Emitters</span></div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-title">Engine State</span>
+      <div class="stat-icon-wrapper icon-green">⚙️</div>
+    </div>
+    <div class="stat-value" style="font-size: 20px;">{{ metrics.engine_state }}</div>
+    <div class="stat-footer"><span class="badge badge-success">Active Session</span></div>
+  </div>
+</div>
+
+<!-- Live Log Stream -->
+<div class="dashboard-card">
+  <div class="dashboard-card-header">
+    <h2 class="dashboard-card-title">Live Engine Event Stream Log</h2>
+    <span class="badge badge-info">{{ metrics.recent_logs|length }} Events Buffered</span>
+  </div>
+
+  <div class="log-stream-box">
+    {% for log in metrics.recent_logs %}
+    <div class="log-line log-{{ log.level }}">
+      <span style="color: var(--text-dark);">[{{ log.timestamp[11:19] }}]</span>
+      <strong style="width: 70px;">[{{ log.level }}]</strong>
+      <span style="color: var(--accent-cyan); width: 100px;">[{{ log.category }}]</span>
+      <span>{{ log.message }}</span>
+    </div>
+    {% else %}
+    <div style="color: var(--text-dark);">No log entries registered.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

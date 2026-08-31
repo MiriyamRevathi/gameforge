@@ -1,0 +1,27 @@
+/* GameForge Developer & Admin CSS */
+.log-stream-box {
+  background-color: #07090e;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  max-height: 400px;
+  overflow-y: auto;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-line {
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  gap: 12px;
+}
+
+.log-INFO    { background: rgba(59, 130, 246, 0.1); color: var(--accent-cyan); }
+.log-WARNING { background: rgba(245, 158, 11, 0.1); color: var(--accent-amber); }
+.log-ERROR   { background: rgba(239, 68, 68, 0.1); color: var(--accent-rose); }
+.log-DEBUG   { background: rgba(148, 163, 184, 0.1); color: var(--text-muted); }
