@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ project.name }} - GameForge{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/editors.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>Project Settings: {{ project.name }}</h1>
+    <p>Configure game canvas parameters, target FPS, world physics, and player settings.</p>
+  </div>
+  <div>
+    <a href="{{ url_for('engine.play_game', project_id=project.id) }}" class="btn-primary">
+      <span>▶️</span> Test Game Engine
+    </a>
+  </div>
+</div>
+
+<form action="{{ url_for('projects.update_project', project_id=project.id) }}" method="POST">
+  <div class="editor-layout">
+    <div>
+      <!-- General Metadata Card -->
+      <div class="editor-card">
+        <h2 class="editor-section-header">General Information</h2>
+        <div class="form-group">
+          <label class="form-label">Project Title</label>
+          <input type="text" name="name" class="form-control" value="{{ project.name }}" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea name="description" class="form-control" rows="3">{{ project.description }}</textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Genre</label>
+            <select name="genre" class="form-control">
+              <option value="Action RPG" {% if project.settings.genre == 'Action RPG' %}selected{% endif %}>Action RPG</option>
+              <option value="Platformer" {% if project.settings.genre == 'Platformer' %}selected{% endif %}>Platformer</option>
+              <option value="Dungeon Crawler" {% if project.settings.genre == 'Dungeon Crawler' %}selected{% endif %}>Dungeon Crawler</option>
+              <option value="Shooter" {% if project.settings.genre == 'Shooter' %}selected{% endif %}>Shooter</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Difficulty</label>
+            <select name="difficulty" class="form-control">
+              <option value="Easy" {% if project.settings.difficulty == 'Easy' %}selected{% endif %}>Easy</option>
+              <option value="Medium" {% if project.settings.difficulty == 'Medium' %}selected{% endif %}>Medium</option>
+              <option value="Hard" {% if project.settings.difficulty == 'Hard' %}selected{% endif %}>Hard</option>
+              <option value="Nightmare" {% if project.settings.difficulty == 'Nightmare' %}selected{% endif %}>Nightmare</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas & Engine Settings -->
+      <div class="editor-card">
+        <h2 class="editor-section-header">Canvas & Performance Settings</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Target Frame Rate (FPS)</label>
+            <select name="fps" class="form-control">
+              <option value="30" {% if project.settings.canvas.target_fps == 30 %}selected{% endif %}>30 FPS</option>
+              <option value="60" {% if project.settings.canvas.target_fps == 60 %}selected{% endif %}>60 FPS (Recommended)</option>
+              <option value="120" {% if project.settings.canvas.target_fps == 120 %}selected{% endif %}>120 FPS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Canvas Dimensions</label>
+            <input type="text" class="form-control" value="{{ project.settings.canvas.width }} x {{ project.settings.canvas.height }} px" disabled>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Save Configuration Changes</button>
+    </div>
+
+    <!-- Sidebar Summary -->
+    <div>
+      <div class="editor-card">
+        <h2 class="editor-section-header">Project Overview</h2>
+        <div style="font-size: 13px; display: flex; flex-direction: column; gap: 12px;">
+          <div><strong>Project ID:</strong> <code>{{ project.id }}</code></div>
+          <div><strong>Play Count:</strong> {{ project.play_count }} sessions</div>
+          <div><strong>Created:</strong> {{ project.created_at[:10] }}</div>
+          <div><strong>Last Updated:</strong> {{ project.updated_at[:10] }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}
