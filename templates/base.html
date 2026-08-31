@@ -29,47 +29,55 @@
 
       <nav class="sidebar-nav">
         <div class="nav-section-title">Core Studio</div>
-        <a href="{{ url_for('dashboard.index') }}" class="nav-item {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+        <a href="{{ url_for('dashboard.index') }}" class="nav-item {% if request.endpoint and request.endpoint == 'dashboard.index' %}active{% endif %}">
           <span class="nav-icon">📊</span>
           <span>Dashboard</span>
         </a>
-        <a href="{{ url_for('projects.index') }}" class="nav-item {% if 'projects' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('projects.index') }}" class="nav-item {% if request.endpoint and 'projects' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">🎮</span>
           <span>Game Projects</span>
         </a>
-        <a href="{{ url_for('engine.play_game', project_id='proj-shadow-realm') }}" class="nav-item {% if 'engine' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('engine.play_game', project_id='proj-shadow-realm') }}" class="nav-item {% if request.endpoint and 'engine' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">🕹️</span>
           <span>Canvas Engine</span>
         </a>
 
         <div class="nav-section-title">Game Content</div>
-        <a href="{{ url_for('levels.index') }}" class="nav-item {% if 'levels' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('levels.index') }}" class="nav-item {% if request.endpoint and 'levels' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">🗺️</span>
           <span>Level Editor</span>
         </a>
-        <a href="{{ url_for('inventory.index') }}" class="nav-item {% if 'inventory' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('inventory.index') }}" class="nav-item {% if request.endpoint and 'inventory' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">🎒</span>
           <span>Items & Inventory</span>
         </a>
-        <a href="{{ url_for('quests.index') }}" class="nav-item {% if 'quests' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('skills.index') }}" class="nav-item {% if request.endpoint and 'skills' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">⚡</span>
+          <span>Skill Tree</span>
+        </a>
+        <a href="{{ url_for('crafting.index') }}" class="nav-item {% if request.endpoint and 'crafting' in request.endpoint %}active{% endif %}">
+          <span class="nav-icon">⚒️</span>
+          <span>Item Forge</span>
+        </a>
+        <a href="{{ url_for('quests.index') }}" class="nav-item {% if request.endpoint and 'quests' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">📜</span>
           <span>Quests & Achievements</span>
         </a>
 
         <div class="nav-section-title">Analytics & Tools</div>
-        <a href="{{ url_for('analytics.index') }}" class="nav-item {% if 'analytics' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('analytics.index') }}" class="nav-item {% if request.endpoint and 'analytics' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">📈</span>
           <span>Analytics</span>
         </a>
-        <a href="{{ url_for('leaderboard.index') }}" class="nav-item {% if 'leaderboard' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('leaderboard.index') }}" class="nav-item {% if request.endpoint and 'leaderboard' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">🏆</span>
           <span>Leaderboard</span>
         </a>
-        <a href="{{ url_for('dev.index') }}" class="nav-item {% if 'dev' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('dev.index') }}" class="nav-item {% if request.endpoint and 'dev' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">⚡</span>
           <span>Developer Debug</span>
         </a>
-        <a href="{{ url_for('admin.index') }}" class="nav-item {% if 'admin' in request.endpoint %}active{% endif %}">
+        <a href="{{ url_for('admin.index') }}" class="nav-item {% if request.endpoint and 'admin' in request.endpoint %}active{% endif %}">
           <span class="nav-icon">⚙️</span>
           <span>Admin Portal</span>
         </a>

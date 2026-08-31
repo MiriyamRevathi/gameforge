@@ -1,6 +1,6 @@
 """
 GameForge Routes Package.
-Contains all blueprint definitions for dashboard, projects, engine, analytics, admin, etc.
+Contains blueprint definitions for dashboard, projects, engine, analytics, admin, etc.
 """
 
 from flask import Blueprint
@@ -16,6 +16,19 @@ leaderboard_bp = Blueprint("leaderboard", __name__, url_prefix="/leaderboard")
 dev_bp = Blueprint("dev", __name__, url_prefix="/developer")
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 api_bp = Blueprint("api", __name__, url_prefix="/api/v1")
+
+# Import route handlers to attach view functions to blueprints
+import routes.dashboard_routes
+import routes.project_routes
+import routes.engine_routes
+import routes.level_routes
+import routes.inventory_routes
+import routes.quest_routes
+import routes.analytics_routes
+import routes.leaderboard_routes
+import routes.dev_routes
+import routes.admin_routes
+import routes.api_routes
 
 __all__ = [
     "dashboard_bp",

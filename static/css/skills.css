@@ -1,0 +1,21 @@
+/* GameForge Skill Tree CSS */
+.skill-tree-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.skill-node-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.skill-node-card.unlocked {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+}

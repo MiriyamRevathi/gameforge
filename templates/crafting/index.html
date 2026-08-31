@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Item Crafting - GameForge{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/crafting.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title-group">
+    <h1>Item Crafting & Gear Forge</h1>
+    <p>Craft rare weapons, armor pieces, and health elixirs from harvested materials.</p>
+  </div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px;">
+  {% for recipe in recipes %}
+  <div class="recipe-card">
+    <div style="font-size: 36px;">{{ recipe.result_item.icon if recipe.result_item else '⚒️' }}</div>
+    <div style="flex: 1;">
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main);">{{ recipe.name }}</h3>
+      <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 8px;">
+        Result: <strong>{{ recipe.result_item.name if recipe.result_item else 'Item' }}</strong>
+      </p>
+
+      <div style="display: flex; gap: 12px; font-size: 12px; color: var(--text-main);">
+        <span style="color: var(--text-dark);">Required Ingredients:</span>
+        {% for ing in recipe.ingredients %}
+          <span class="badge badge-info">{{ ing.item_name }} (x{{ ing.required_quantity }})</span>
+        {% endfor %}
+        <span class="badge badge-warning">Cost: {{ recipe.crafting_cost_gold }} Gold</span>
+      </div>
+    </div>
+
+    <form action="{{ url_for('crafting.craft_item', recipe_id=recipe.id) }}" method="POST" style="margin: 0;">
+      <button type="submit" class="btn-primary">Forge Item</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

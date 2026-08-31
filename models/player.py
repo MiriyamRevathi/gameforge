@@ -15,8 +15,13 @@ class PlayerMovement:
         self,
         position: Optional[Any] = None,
         velocity: Optional[Any] = None,
+        acceleration: Optional[Any] = None,
         speed: float = 200.0,
         jump_force: float = 450.0,
+        mass: float = 1.0,
+        friction: float = 0.85,
+        gravity_scale: float = 1.0,
+        is_kinematic: bool = False,
         is_grounded: bool = False,
         is_jumping: bool = False,
         is_running: bool = False,
@@ -36,19 +41,47 @@ class PlayerMovement:
         else:
             self.velocity = Vector2D(0.0, 0.0)
 
+        if isinstance(acceleration, Vector2D):
+            self.acceleration: Vector2D = acceleration
+        elif isinstance(acceleration, dict):
+            self.acceleration = Vector2D.from_dict(acceleration)
+        else:
+            self.acceleration = Vector2D(0.0, 0.0)
+
         self.speed: float = float(speed)
         self.jump_force: float = float(jump_force)
+        self.mass: float = float(mass)
+        self.friction: float = float(friction)
+        self.gravity_scale: float = float(gravity_scale)
+        self.is_kinematic: bool = bool(is_kinematic)
         self.is_grounded: bool = bool(is_grounded)
         self.is_jumping: bool = bool(is_jumping)
         self.is_running: bool = bool(is_running)
         self.facing_right: bool = bool(facing_right)
+        self.max_velocity_x: float = 500.0
+        self.max_velocity_y: float = 1000.0
+
+    def apply_force(self, force: Vector2D) -> None:
+        """Apply force to player movement."""
+        if not self.is_kinematic:
+            self.acceleration = self.acceleration.add(force.divide(self.mass))
+
+    def clamp_velocity(self) -> None:
+        """Clamp player velocity."""
+        self.velocity.x = max(-self.max_velocity_x, min(self.max_velocity_x, self.velocity.x))
+        self.velocity.y = max(-self.max_velocity_y, min(self.max_velocity_y, self.velocity.y))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "position": self.position.to_dict(),
             "velocity": self.velocity.to_dict(),
+            "acceleration": self.acceleration.to_dict(),
             "speed": self.speed,
             "jump_force": self.jump_force,
+            "mass": self.mass,
+            "friction": self.friction,
+            "gravity_scale": self.gravity_scale,
+            "is_kinematic": self.is_kinematic,
             "is_grounded": self.is_grounded,
             "is_jumping": self.is_jumping,
             "is_running": self.is_running,
@@ -60,10 +93,15 @@ class PlayerMovement:
         if not isinstance(data, dict):
             return cls()
         return cls(
-            position=Vector2D.from_dict(data.get("position", {})),
-            velocity=Vector2D.from_dict(data.get("velocity", {})),
+            position=data.get("position"),
+            velocity=data.get("velocity"),
+            acceleration=data.get("acceleration"),
             speed=data.get("speed", 200.0),
             jump_force=data.get("jump_force", 450.0),
+            mass=data.get("mass", 1.0),
+            friction=data.get("friction", 0.85),
+            gravity_scale=data.get("gravity_scale", 1.0),
+            is_kinematic=data.get("is_kinematic", False),
             is_grounded=data.get("is_grounded", False),
             is_jumping=data.get("is_jumping", False),
             is_running=data.get("is_running", False),
